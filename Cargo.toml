@@ -1,0 +1,16 @@
+[package]
+name = "tt-monitor"
+version = "0.1.0"
+edition = "2024"
+description = "A small, translucent desktop widget showing live Tenstorrent AI accelerator telemetry"
+license = "MIT"
+
+[dependencies]
+anyhow = "1.0.103"
+crossbeam-channel = "0.5.16"
+dirs = "6.0.0"
+gtk = { version = "0.11.4", package = "gtk4", features = ["v4_12"] }
+luwen = "0.8.5"
+serde = { version = "1.0.228", features = ["derive"] }
+thiserror = "2.0.18"
+toml = "1.1.2"
