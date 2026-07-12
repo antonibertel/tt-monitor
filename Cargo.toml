@@ -2,7 +2,7 @@
 name = "tt-monitor"
 version = "0.1.0"
 edition = "2024"
-description = "A small, translucent desktop widget showing live Tenstorrent AI accelerator telemetry"
+description = "Live desktop telemetry widget for Tenstorrent AI accelerators"
 license = "MIT"
 
 [dependencies]

@@ -1,16 +1,11 @@
 # tt-monitor
 
-A small, translucent, always-draggable desktop *widget* - not a full
-application window - that shows real-time telemetry for Tenstorrent AI
-accelerator cards (Wormhole, Blackhole, ...): temperature, power, voltage,
-current, clocks, DRAM channel/ECC health, PCIe link state, firmware versions,
-and live scrolling sparklines - one card per detected chip. Think "CPU
-temperature/load gadget," but for Tenstorrent hardware.
+A small, translucent desktop widget showing live per-chip telemetry for
+Tenstorrent AI accelerators (Wormhole, Blackhole): temperature, power,
+voltage, current, clocks, DRAM channel/ECC health, and PCIe link state.
 
-It talks to hardware directly through the [`luwen`](https://crates.io/crates/luwen)
-crate (the same Rust library that powers the vendor's `tt-smi`/`pyluwen`
-tooling), reading `/dev/tenstorrent` via ioctl. No Python, no `tt-smi`
-subprocess, no root required.
+Talks to hardware directly via [`luwen`](https://crates.io/crates/luwen)
+(`/dev/tenstorrent` ioctl) - no Python, no `tt-smi` subprocess, no root.
 
 ![tt-monitor widget showing live per-chip telemetry cards](docs/screenshot.png)
 
@@ -22,14 +17,11 @@ subprocess, no root required.
   - Power draw (W) vs. the card's TDP limit
   - AI clock (MHz) vs. the card's max clock, plus a derived "load" sparkline
   - Voltage, current
-  - DRAM: fixed on-board capacity (12GB Wormhole / 32GB Blackhole), channels
+  - DRAM: on-board capacity (12GB Wormhole / 32GB Blackhole), channels
     trained/online, max GDDR temp, and correctable/uncorrectable ECC error
-    counts - flagged critical on any uncorrectable error, since that means
-    possible silent data corruption. There is no live used/free memory
-    reading here because the ASIC firmware doesn't track occupancy at all -
-    confirmed against both `luwen`'s telemetry struct and the vendor's own
-    `tt-smi`, neither exposes one. Buffer allocation is tracked entirely in
-    software by the ML runtime (tt-metal), not the hardware.
+    counts - critical on any uncorrectable error. No live used/free reading:
+    the ASIC firmware has no memory allocator, so that number doesn't exist
+    on the wire (confirmed against `luwen` and the vendor's `tt-smi`).
   - PCIe link generation/width (current)
   - Board type, serial number, bus address, firmware bundle version
 - A background polling thread (default 500 ms, configurable) reads telemetry
